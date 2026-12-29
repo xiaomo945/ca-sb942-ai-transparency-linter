@@ -1,5 +1,7 @@
 # CA SB 942 AI Transparency & C2PA Linter
 
+![CA SB 942 AI Transparency & C2PA Linter](media/banner.png)
+
 Audit C2PA & AI transparency manifests locally ahead of the **California AI Transparency Act (SB 942 / Bus. & Prof. Code Sec. 22757)** rollout (**Aug 2, 2026** GenAI providers; **Jan 1, 2027** large online platforms / model hosts; up to `$5,000/day` per violation).
 
 > Technical metadata/config conformance preflight only; not legal advice or statutory certification under Cal. Bus. & Prof. Code Sec. 22757.
