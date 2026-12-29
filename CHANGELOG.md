@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 (2026-12-29)
+- Upgraded `verifyLiveGateway` `402/429` handling to parse live diagnostic messages and show clickable **$9 30d Solo**, **$49 90d Team**, and **Activate Key** buttons routed through tracked `/go/solo` & `/go/team` links (fixes dead-end warning toast).
+- Updated Marketplace `homepage` UTM attribution to `vscode_mkt`.
+
 ## 1.0.1 (2026-12-29)
 - Embedded PMM `1200x627` preview banner (`media/banner.png`) locally inside VSIX above the fold for zero-external-dependency marketplace display.
 

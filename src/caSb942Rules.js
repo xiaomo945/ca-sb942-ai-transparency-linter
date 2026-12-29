@@ -8,7 +8,9 @@ const KEY_CLAIM_URL = 'https://us-compliance-api.tryouraitools.com/claim';
 const KEY_CLAIM_API_URL = 'https://us-compliance-api.tryouraitools.com/v1/keys/claim';
 const CREEM_SOLO_PASS_9_URL = 'https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx';
 const CREEM_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
-const WEB_TOOL_URL = 'https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=openvsx&utm_medium=ext&utm_campaign=ca_sb942_2027';
+const SOLO_GO_URL = 'https://us-compliance-api.tryouraitools.com/go/solo';
+const TEAM_GO_URL = 'https://us-compliance-api.tryouraitools.com/go/team';
+const WEB_TOOL_URL = 'https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=ca_sb942_2027';
 
 const TECHNICAL_DISCLAIMER =
   'Technical metadata/config conformance preflight only; not legal advice or statutory certification under Cal. Bus. & Prof. Code Sec. 22757.';
@@ -145,6 +147,7 @@ function buildMarkdownReport(audit) {
 
 module.exports = {
   HOSTED_GATEWAY_MCP_URL, KEY_CLAIM_URL, KEY_CLAIM_API_URL, CREEM_SOLO_PASS_9_URL, CREEM_TEAM_PASS_49_URL,
+  SOLO_GO_URL, TEAM_GO_URL,
   WEB_TOOL_URL, TECHNICAL_DISCLAIMER, MANAGER_EXPENSE_NOTE,
   isSupportedFile, extractCheckoutId, formatAllowance, scanFileContent, scanWorkspace, summarizeAudit,
   buildSarifReport, buildMarkdownReport,

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vscode = require('vscode');
 const {
-  CREEM_SOLO_PASS_9_URL, CREEM_TEAM_PASS_49_URL, HOSTED_GATEWAY_MCP_URL, KEY_CLAIM_API_URL, KEY_CLAIM_URL,
+  CREEM_SOLO_PASS_9_URL, CREEM_TEAM_PASS_49_URL, SOLO_GO_URL, TEAM_GO_URL, HOSTED_GATEWAY_MCP_URL, KEY_CLAIM_API_URL, KEY_CLAIM_URL,
   MANAGER_EXPENSE_NOTE, TECHNICAL_DISCLAIMER, buildMarkdownReport, buildSarifReport, extractCheckoutId,
   formatAllowance, isSupportedFile, scanFileContent, scanWorkspace, summarizeAudit,
 } = require('./caSb942Rules');
@@ -98,7 +98,22 @@ function activate(context) {
       const headers = { 'Content-Type': 'application/json' }; if (key) headers.Authorization = `Bearer ${key}`;
       try {
         const res = await fetch(HOSTED_GATEWAY_MCP_URL, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 'sb-1', method: 'tools/call', params: { name: 'ca-sb942-ai-transparency-audit', arguments: { fileName: path.basename(fp), content: fs.readFileSync(fp, 'utf8').slice(0, 65000) } } }) });
-        if (res.status === 402 || res.status === 429) { vscode.window.showWarningMessage(key ? 'Hosted request limited.' : 'Free calls unavailable for this IP (2 free calls/day per IP). Unlock $9 30d Solo or $49 90d Team Pass.'); return; }
+        if (res.status === 402 || res.status === 429) {
+          const body = await res.json().catch(() => null);
+          const msg = (body && typeof body.message === 'string' && body.message.trim())
+            ? body.message.trim().slice(0, 220)
+            : (key ? 'Hosted request limited. Check plan quota.' : 'Daily free limit reached (2 free calls/day per IP). Unlock $9 30d Solo or $49 90d Team Pass (zero auto-renew).');
+          const choice = await vscode.window.showWarningMessage(
+            msg,
+            'Get $9 Solo Pass (30d)',
+            'Get $49 Team Pass (90d)',
+            'Activate Key'
+          );
+          if (choice === 'Get $9 Solo Pass (30d)') vscode.env.openExternal(vscode.Uri.parse(SOLO_GO_URL));
+          else if (choice === 'Get $49 Team Pass (90d)') vscode.env.openExternal(vscode.Uri.parse(TEAM_GO_URL));
+          else if (choice === 'Activate Key') await vscode.commands.executeCommand('caSb942Linter.activateKey');
+          return;
+        }
         vscode.window.showInformationMessage(`Hosted CA SB 942 check completed (HTTP ${res.status}).`);
       } catch (err) { vscode.window.showErrorMessage(`Hosted check error: ${err.message}`); }
     }),

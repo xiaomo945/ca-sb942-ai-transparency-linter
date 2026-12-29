@@ -2,14 +2,14 @@
   "name": "ca-sb942-ai-transparency-linter",
   "displayName": "CA SB 942 AI Transparency & C2PA Linter",
   "description": "Free local linter for AI transparency, C2PA latent/manifest disclosure & detection-tool configs ahead of Jan 1, 2027 CA SB 942 rollout.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/xiaomo945/ca-sb942-ai-transparency-linter.git"
   },
-  "homepage": "https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=openvsx&utm_medium=ext&utm_campaign=ca_sb942_2027",
+  "homepage": "https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=ca_sb942_2027",
   "icon": "media/icon.png",
   "engines": { "vscode": "^1.85.0" },
   "categories": ["Linters", "Other"],
