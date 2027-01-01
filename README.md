@@ -13,3 +13,7 @@ Audit C2PA & AI transparency manifests locally ahead of the **California AI Tran
 - **30-Day Solo Pass ($9 one-time, zero auto-renew)**: [Get $9 Solo Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)
 - **90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 calls, zero auto-renew)**: [Get $49 Team Pass](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce)
 - **Browser Audit**: [tryouraitools.com/tools/california-sb942-ai-transparency-audit/](https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=github&utm_medium=readme&utm_campaign=ca_sb942_2027)
+
+## Feedback & Reviews
+
+Found a real issue caught before CI or production? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.ca-sb942-ai-transparency-linter&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
