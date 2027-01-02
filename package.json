@@ -2,7 +2,7 @@
   "name": "ca-sb942-ai-transparency-linter",
   "displayName": "CA SB 942 AI Transparency & C2PA Linter",
   "description": "Free local linter for AI transparency, C2PA latent/manifest disclosure & detection-tool configs ahead of Jan 1, 2027 CA SB 942 rollout.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -11,9 +11,21 @@
   },
   "homepage": "https://tryouraitools.com/tools/california-sb942-ai-transparency-audit/?utm_source=vscode_mkt&utm_medium=ext&utm_campaign=ca_sb942_2027",
   "icon": "media/icon.png",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Linters", "Other"],
-  "keywords": ["ca sb 942", "ai transparency", "c2pa", "content provenance", "deepfake compliance", "california ai law"],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ca sb 942",
+    "ai transparency",
+    "c2pa",
+    "content provenance",
+    "deepfake compliance",
+    "california ai law"
+  ],
   "activationEvents": [
     "onCommand:caSb942Linter.scanWorkspace",
     "onCommand:caSb942Linter.verifyLiveGateway",
@@ -33,15 +45,48 @@
     "package": "node scripts/build-vsix.mjs"
   },
   "contributes": {
-    "viewsContainers": { "activitybar": [{ "id": "ca-sb942-ai-transparency-linter", "title": "CA SB 942 Linter", "icon": "media/sidebar-icon.svg" }] },
-    "views": { "ca-sb942-ai-transparency-linter": [{ "id": "caSb942LinterView", "name": "SB 942 & C2PA Checks" }] },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ca-sb942-ai-transparency-linter",
+          "title": "CA SB 942 Linter",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "ca-sb942-ai-transparency-linter": [
+        {
+          "id": "caSb942LinterView",
+          "name": "SB 942 & C2PA Checks"
+        }
+      ]
+    },
     "commands": [
-      { "command": "caSb942Linter.scanWorkspace", "title": "CA SB 942 Linter: Scan Manifests Locally (Free Zero-Upload)" },
-      { "command": "caSb942Linter.verifyLiveGateway", "title": "CA SB 942 Linter: Run Hosted Preflight (2 free calls/day per IP)" },
-      { "command": "caSb942Linter.exportSarifReport", "title": "CA SB 942 Linter: Export SARIF 2.1.0 Report ($9 Solo / $49 Team)" },
-      { "command": "caSb942Linter.activateKey", "title": "CA SB 942 Linter: Activate Pass Key or Creem Checkout ID" },
-      { "command": "caSb942Linter.openUpgrade", "title": "CA SB 942 Linter: Unlock $9 30d Solo Pass or $49 90d Team Pass" },
-      { "command": "caSb942Linter.copyExpenseNote", "title": "CA SB 942 Linter: Copy Manager Expense Note (PDF/VAT Receipt)" }
+      {
+        "command": "caSb942Linter.scanWorkspace",
+        "title": "CA SB 942 Linter: Scan Manifests Locally (Free Zero-Upload)"
+      },
+      {
+        "command": "caSb942Linter.verifyLiveGateway",
+        "title": "CA SB 942 Linter: Run Hosted Preflight (2 free calls/day per IP)"
+      },
+      {
+        "command": "caSb942Linter.exportSarifReport",
+        "title": "CA SB 942 Linter: Export SARIF 2.1.0 Report ($9 Solo / $49 Team)"
+      },
+      {
+        "command": "caSb942Linter.activateKey",
+        "title": "CA SB 942 Linter: Activate Pass Key or Creem Checkout ID"
+      },
+      {
+        "command": "caSb942Linter.openUpgrade",
+        "title": "CA SB 942 Linter: Unlock $9 30d Solo Pass or $49 90d Team Pass"
+      },
+      {
+        "command": "caSb942Linter.copyExpenseNote",
+        "title": "CA SB 942 Linter: Copy Manager Expense Note (PDF/VAT Receipt)"
+      }
     ]
   }
 }
